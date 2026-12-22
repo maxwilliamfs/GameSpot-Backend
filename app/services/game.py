@@ -15,6 +15,13 @@ async def id_search(game_id : str):
     else:
         return game
 
+async def initial():
+    cursor = games_collection.find({})
+    results = await cursor.to_list(length=20)
+    for result in results:
+        result["_id"] = str(result["_id"])
+    return results
+
 async def search(name : str):
     cursor = games_collection.find({"title": {"$regex": name, "$options": "i"}})
     results = await cursor.to_list(length=20)

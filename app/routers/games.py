@@ -1,12 +1,15 @@
 from fastapi import APIRouter, Depends, status
 from app.schemas.games import CreateGameSchema,UpdateGameSchema,GameResponseSchema
 from app.core.secure import verify_admin
-from app.services.game import create, update, search, delete
+from app.services.game import create, update, search, delete, initial
 from app.services.webscapping.cheap_shark import cheap_shark_search
 from app.services.webscapping.steam_scrapper import refresh_games
 
 games_router = APIRouter(prefix="/games",tags=["Jogos"])
 
+@games_router.get("/initial", status_code=status.HTTP_200_OK)
+async def initial_games():
+    return await initial()
 @games_router.get("/{name}", status_code=status.HTTP_200_OK)
 async def search_game(name : str):
     return await search(name)
